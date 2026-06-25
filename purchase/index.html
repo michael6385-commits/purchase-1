@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxKit | Premium 3D Concept Kits</title>
+    <meta name="description" content="Discover premium custom-designed concept kits for Birthdays, Hotels, Weddings, Restaurants, and Festivals. Elevate your event with immersive designs.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader Overlay -->
+    <div id="preloader">
+        <div class="loader-cube-container">
+            <div class="loader-cube">
+                <div class="cube-face front" style="color: #ff6b8b; border-color: #ff6b8b; box-shadow: 0 0 15px rgba(255, 107, 139, 0.4);"><i class="fa-solid fa-cake-candles"></i></div>
+                <div class="cube-face back" style="color: #ffd1dc; border-color: #ffd1dc; box-shadow: 0 0 15px rgba(255, 209, 220, 0.4);"><i class="fa-solid fa-ring"></i></div>
+                <div class="cube-face left" style="color: #dfb15b; border-color: #dfb15b; box-shadow: 0 0 15px rgba(223, 177, 91, 0.4);"><i class="fa-solid fa-hotel"></i></div>
+                <div class="cube-face right" style="color: #e056fd; border-color: #e056fd; box-shadow: 0 0 15px rgba(224, 86, 253, 0.4);"><i class="fa-solid fa-utensils"></i></div>
+                <div class="cube-face top" style="color: #9b59b6; border-color: #9b59b6; box-shadow: 0 0 15px rgba(155, 89, 182, 0.4);"><i class="fa-solid fa-guitar"></i></div>
+                <div class="cube-face bottom" style="color: #00d2d3; border-color: #00d2d3; box-shadow: 0 0 15px rgba(0, 210, 211, 0.4);"><i class="fa-solid fa-cube"></i></div>
+            </div>
+        </div>
+        <div class="loader-text">LUXKIT 3D</div>
+    </div>
+
+    <!-- Three.js Canvas Container -->
+    <div id="canvas-container"></div>
+    <div class="gradient-overlay"></div>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-cube"></i></span>
+            <span class="logo-text">LUX<span>KIT</span></span>
+        </div>
+        <nav class="nav-links">
+            <a href="#showcase" class="active">Showcase</a>
+            <a href="#how-to-order">How It Works</a>
+            <a href="#about">About</a>
+        </nav>
+        <div class="header-cta">
+            <a href="#" class="btn-secondary whatsapp-cta" id="direct-order-btn">
+                <span>Fast Order</span>
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Showcase Section (Hero Area with 3D Interaction) -->
+        <section id="showcase" class="hero-section">
+            <div class="container hero-container">
+                <!-- Left Details Panel -->
+                <div class="details-panel glass-card">
+                    <div class="kit-badge" id="kit-badge">BIRTHDAY EDITION</div>
+                    <h1 class="kit-title" id="kit-title">Celestial Birthday</h1>
+                    <p class="kit-description" id="kit-description">
+                        Transform birthdays into an otherworldly celebration. Our celestial birthday kit features glowing bioluminescent balloon modules, personalized star-map centerpieces, and holographic table settings.
+                    </p>
+                    
+                    <div class="kit-features" id="kit-features">
+                        <div class="feature-item">
+                            <span class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                            <span class="feature-text" id="feat-1">Holographic details</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon"><i class="fa-solid fa-palette"></i></span>
+                            <span class="feature-text" id="feat-2">Custom neon color palette</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon"><i class="fa-solid fa-gift"></i></span>
+                            <span class="feature-text" id="feat-3">Premium takeaway boxes</span>
+                        </div>
+                    </div>
+
+                    <div class="action-row">
+                        <a href="#" class="btn-primary whatsapp-cta" id="main-cta-btn" target="_blank">
+                            <span>Order via WhatsApp</span>
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <div class="price-tag">
+                            <span class="price-label">Starts at</span>
+                            <span class="price-value" id="kit-price">$299</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Interaction Help Overlay -->
+                <div class="interaction-hint">
+                    <div class="mouse-icon">
+                        <div class="wheel"></div>
+                    </div>
+                    <span>Drag to rotate, scroll to zoom</span>
+                </div>
+            </div>
+
+            <!-- Theme Selector (Side Controller) -->
+            <div class="theme-controller glass-card">
+                <div class="controller-title">SELECT THEME</div>
+                <div class="theme-options">
+                    <button class="theme-opt active" data-index="0" data-theme="birthday">
+                        <span class="theme-dot" style="background: #ff6b8b;"></span>
+                        <span class="theme-name">Birthday</span>
+                        <i class="fa-solid fa-cake-candles theme-icon"></i>
+                    </button>
+                    <button class="theme-opt" data-index="1" data-theme="hotel">
+                        <span class="theme-dot" style="background: #dfb15b;"></span>
+                        <span class="theme-name">Hotel</span>
+                        <i class="fa-solid fa-hotel theme-icon"></i>
+                    </button>
+                    <button class="theme-opt" data-index="2" data-theme="wedding">
+                        <span class="theme-dot" style="background: #ffd1dc;"></span>
+                        <span class="theme-name">Wedding</span>
+                        <i class="fa-solid fa-ring theme-icon"></i>
+                    </button>
+                    <button class="theme-opt" data-index="3" data-theme="restaurant">
+                        <span class="theme-dot" style="background: #e056fd;"></span>
+                        <span class="theme-name">Restaurant</span>
+                        <i class="fa-solid fa-utensils theme-icon"></i>
+                    </button>
+                    <button class="theme-opt" data-index="4" data-theme="festival">
+                        <span class="theme-dot" style="background: #9b59b6;"></span>
+                        <span class="theme-name">Festival</span>
+                        <i class="fa-solid fa-guitar theme-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Order Section -->
+        <section id="how-to-order" class="how-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">How To Order Your Kit</h2>
+                    <p class="section-subtitle">A seamless process from selection to physical delivery.</p>
+                </div>
+                
+                <div class="steps-grid">
+                    <!-- Step 1 -->
+                    <div class="step-card glass-card">
+                        <div class="step-num">01</div>
+                        <div class="step-icon"><i class="fa-solid fa-compass"></i></div>
+                        <h3>Choose Your Concept</h3>
+                        <p>Browse our 3D showroom and select one of our curated themes or request a hybrid custom concept.</p>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="step-card glass-card">
+                        <div class="step-num">02</div>
+                        <div class="step-icon"><i class="fa-solid fa-sliders"></i></div>
+                        <h3>Customize Details</h3>
+                        <p>Share your event size, location, and personalized assets (names, dates, colors, logos) with us.</p>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="step-card glass-card">
+                        <div class="step-num">03</div>
+                        <div class="step-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                        <h3>Instant Confirmation</h3>
+                        <p>Click our WhatsApp CTA. We'll pre-fill your order details, calculate shipping, and finalise production.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container about-container">
+                <div class="about-text glass-card">
+                    <h2>Immersive Decor, Simplified</h2>
+                    <p>
+                        LuxKit bridges the gap between high-end architectural design and event decoration. We manufacture ready-to-deploy, designer event backdrops, centerpieces, tableware, and lighting setups delivered in flat-pack premium cases.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-num">500+</div>
+                            <div class="stat-label">Events Managed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">100%</div>
+                            <div class="stat-label">Bespoke Designs</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">4.9★</div>
+                            <div class="stat-label">Client Rating</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Contact Card -->
+                <div class="contact-card glass-card">
+                    <div class="contact-header">
+                        <h3>Connect Instantly</h3>
+                        <p>Have an event coming up? Get a free 15-minute designer consultation.</p>
+                    </div>
+                    <div class="contact-body">
+                        <div class="info-row">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>hello@luxkit3d.com</span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Global Shipping / Handcrafted in London</span>
+                        </div>
+                        <a href="https://wa.me/1234567890?text=Hi%20LuxKit!%20I%20would%20like%20to%20consult%20about%20a%20concept%20kit." class="btn-primary whatsapp-cta" target="_blank">
+                            <span>Start Consultation</span>
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-cube"></i></span>
+                    <span class="logo-text">LUX<span>KIT</span></span>
+                </div>
+                <p>Elevating physical spaces through modern 3D design concepts.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-col">
+                    <h4>Collections</h4>
+                    <a href="#" class="footer-theme-link" data-index="0">Birthday Kit</a>
+                    <a href="#" class="footer-theme-link" data-index="1">Hotel Suite Kit</a>
+                    <a href="#" class="footer-theme-link" data-index="2">Wedding Arch Kit</a>
+                    <a href="#" class="footer-theme-link" data-index="3">Bistro Restaurant Kit</a>
+                    <a href="#" class="footer-theme-link" data-index="4">Carnival Festival Kit</a>
+                </div>
+                <div class="link-col">
+                    <h4>Company</h4>
+                    <a href="#about">About Us</a>
+                    <a href="#how-to-order">Process</a>
+                    <a href="#">FAQ</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LuxKit. Built with Three.js. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Action Button -->
+    <a href="#" class="whatsapp-float whatsapp-cta" id="whatsapp-float-btn" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/controls/OrbitControls.js"></script>
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
